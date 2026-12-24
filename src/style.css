@@ -1186,13 +1186,13 @@ dd {
   margin-top: 5px;
 }
 
-@container receipt (max-width:627px) {
-  dl.revealed > div {
-    display: block;
-  }
-  dl.revealed dd {
-    text-align: left;
-  }
+/* Keep all 66 characters together when the receipt is wide enough.
+   System monospace fonts have different advances on each platform. */
+dl.revealed > div {
+  display: block;
+}
+dl.revealed dd {
+  text-align: left;
 }
 @container receipt (max-width:595px) {
   .next {
