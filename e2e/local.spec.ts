@@ -176,6 +176,9 @@ test('all six public examples with a disconnected portable file', async ({ page,
     if (!req.url().startsWith('file:')) outbound.push(req.method())
   })
   await context.setOffline(true)
+  // Use the same explicit clipboard access as the hosted copy test.
+  // A separate test exercises the manual fallback when access is denied.
+  await context.grantPermissions(['clipboard-read', 'clipboard-write'])
   await page.goto(pathToFileURL(resolve('portable/Did-It-Shield.html')).href)
   const wordmark = page.getByRole('img', { name: 'Did It Shield?' })
   await expect(wordmark).toBeVisible()
@@ -206,6 +209,9 @@ test('all six public examples with a disconnected portable file', async ({ page,
   await expect(page.locator('blockquote')).not.toContainText(/\d|USDT/)
   await button(page, 'Copy message').click()
   await expect(page.getByText('Message copied.')).toBeVisible()
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(
+    await page.locator('blockquote').innerText(),
+  )
   for (const [i, kind] of [
     'Permission only',
     'Deposit recorded',
