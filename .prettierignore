@@ -1,0 +1,6 @@
+src/fixtures
+dist
+portable
+package-lock.json
+node_modules
+test-results

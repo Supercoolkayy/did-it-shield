@@ -1,0 +1,43 @@
+{
+  "name": "did-it-shield",
+  "private": true,
+  "version": "1.0.0",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "vite build && node scripts/static.mjs",
+    "build:offline": "vite build --mode offline && node scripts/portable.mjs",
+    "preview": "vite preview --host 127.0.0.1",
+    "test": "vitest run tests",
+    "typecheck": "tsc --noEmit",
+    "test:e2e": "playwright test",
+    "evaluation": "node scripts/evaluation.mjs",
+    "live": "tsx scripts/live.ts",
+    "live:browser": "node scripts/live-browser.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/dm-sans": "5.3.1",
+    "@fontsource-variable/newsreader": "5.3.1",
+    "lucide-react": "^0.562.0",
+    "react": "^19.2.3",
+    "react-dom": "^19.2.3",
+    "viem": "^2.43.3"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.11.0",
+    "@playwright/test": "^1.57.0",
+    "@types/node": "^24.10.0",
+    "@types/react": "^19.2.7",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^5.1.2",
+    "prettier": "^3.7.4",
+    "tsx": "^4.21.0",
+    "typescript": "~5.9.3",
+    "vite": "^7.3.0",
+    "vitest": "^4.0.16"
+  }
+}
