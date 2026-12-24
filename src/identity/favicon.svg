@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -5 110 110" fill="#002F2D" role="img">
+  <title>Did It Shield?</title>
+  <style>
+    @media (prefers-color-scheme: dark) {
+      svg { fill: #fffefa }
+      path[fill] { fill: #70efb9 }
+    }
+  </style>
+  <desc>The opening d and i of Did It Shield?</desc>
+  <g transform="translate(3)"><path d="M56 5L75 -2V64C75 86 59 102 37.5 102C16 102 0 86 0 64C0 42 15 26 35 26C44 26 51 30 56 37ZM19 64C19 76 27 85 37.5 85C48 85 56 76 56 64C56 52 48 43 37.5 43C27 43 19 52 19 64Z"/></g>
+  <g transform="translate(87)"><path d="M0 32L19 25V100H0Z"/><path fill="#008660" d="M0 5l19 -7v18l-19 7Z"/></g>
+</svg>
