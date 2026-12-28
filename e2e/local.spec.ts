@@ -42,7 +42,7 @@ async function guard(page: Page) {
   }
 }
 const button = (p: Page, name: string) => p.getByRole('button', { name, exact: true })
-const pair = 'Compare two successful transactions'
+const pair = 'Example Compare two successful transactions'
 const clear = 'Clear this check'
 async function upload(page: Page, body: unknown) {
   await page.locator('input[type="file"]').setInputFiles({
@@ -193,6 +193,7 @@ test('all six public examples with a disconnected portable file', async ({ page,
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width)
     if (process.env.CAPTURE)
       await page.screenshot({
+        animations: 'disabled',
         path: process.env.CAPTURE + '/offline-' + width + '.png',
         fullPage: true,
       })

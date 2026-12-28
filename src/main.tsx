@@ -10,7 +10,9 @@ import {
   ChevronDown,
   CircleHelp,
   Eye,
-  Paperclip,
+  FileUp,
+  CopyCheck,
+  WalletMinimal,
   Trash2,
   X,
   WifiOff,
@@ -19,7 +21,7 @@ import { parseReceipt } from './core/parser'
 import fixtures from './fixtures/bsc-receipts.json'
 import { isHash, lookup } from './rpc'
 import { inspectFile } from './file'
-import { Slips, Network, Illustration, Engraving } from './Art'
+import { Network, Sculpture, Barcode } from './Art'
 import wordmark from './identity/did-it-shield.svg?inline'
 import { Modal, type Sheet } from './Modal'
 import { Receipt, type RecordView } from './Receipt'
@@ -37,6 +39,24 @@ const examples = [
 const compareLabel = 'Compare two successful transactions'
 const exampleIcons = [FileSignature, ArrowDownLeft, ArrowUpRight, Layers, ArrowDownLeft, BadgeHelp]
 type Selection = number | 'pair'
+function Featured({ onSelect, active }: { onSelect: (v: Selection) => void; active?: Selection }) {
+  return (
+    <button
+      className="featured"
+      aria-description="Uses two unrelated public examples."
+      aria-pressed={active === 'pair'}
+      onClick={() => onSelect('pair')}
+    >
+      <span className="compare-icon">
+        <CopyCheck />
+        <span>Example</span>
+      </span>{' '}
+      <span className="feature-label">{compareLabel}</span>
+      <ArrowUpRight />
+    </button>
+  )
+}
+
 function Examples({
   onSelect,
   active,
@@ -50,17 +70,15 @@ function Examples({
   return (
     <section className="examples" aria-label="Public examples">
       <div className="sample-head">
-        {!compact && <Engraving />}
         <h2>Example receipts</h2>
-        {!compact && <Illustration />}
+        {!compact && (
+          <button className="text more" aria-expanded={more} onClick={() => expand(!more)}>
+            {more ? 'Show fewer examples' : 'View all 6 examples'}
+            <ChevronDown />
+          </button>
+        )}
       </div>
-      <button className="featured" aria-pressed={active === 'pair'} onClick={() => onSelect('pair')}>
-        <span className="compare-icon">
-          <Slips />
-        </span>
-        <span>{compareLabel}</span>
-        <ArrowRight />
-      </button>
+      {compact && <Featured onSelect={onSelect} active={active} />}
       <div className="sample-list">
         {examples.slice(0, compact || more ? 6 : 3).map((label, i) => {
           const Icon = exampleIcons[i]
@@ -71,18 +89,14 @@ function Examples({
               onClick={() => onSelect(i)}
               aria-pressed={active === i}
             >
-              <Icon aria-hidden="true" />
+              <span className="sample-icon">
+                <Icon aria-hidden="true" />
+              </span>
               <span>{label}</span>
               <ArrowRight />
             </button>
           )
         })}
-        {!compact && (
-          <button className="text more" aria-expanded={more} onClick={() => expand(!more)}>
-            {more ? 'Show fewer examples' : 'View all 6 examples'}
-            <ChevronDown />
-          </button>
-        )}
       </div>
       <div className="sample-picker">
         <select
@@ -297,6 +311,17 @@ function App() {
       </header>
       <main className={'shell' + (offline ? ' portable' : '')}>
         <div className={compact ? 'results' : 'start'}>
+          {!compact && (
+            <>
+              <div className="intro">
+                <h1>
+                  <span>Should I</span> <span>top up</span> <span>again?</span>
+                </h1>
+                <Sculpture />
+                <p>Check what your BNB Smart Chain transaction did before you send more money.</p>
+              </div>
+            </>
+          )}
           {view && <Receipt key={revision} view={view} />}
           <div className={'desk' + (inputOpen ? ' opened' : '')}>
             {compact && (
@@ -310,17 +335,10 @@ function App() {
               </button>
             )}
             <section className="entry" aria-label="Check a transaction">
-              {!compact && (
-                <div className="intro">
-                  <h1>
-                    Should I{' '}
-                    <span>
-                      top up <em>again?</em>
-                    </span>
-                  </h1>
-                  <p>Check what your BNB Smart Chain transaction did before you send more money.</p>
-                </div>
-              )}
+              <div className="entry-title row">
+                <h2>{offline ? 'Open a receipt' : 'Check a receipt'}</h2>
+                <Barcode />
+              </div>
               {!offline && (
                 <form autoComplete="off" onSubmit={preview}>
                   <div className="row labelrow">
@@ -406,6 +424,11 @@ function App() {
                 accept=".json,application/json"
                 onChange={(e) => read(e.target.files)}
               />
+              {!offline && (
+                <div className="or" aria-hidden="true">
+                  or
+                </div>
+              )}
               <div className="file-row">
                 <button
                   ref={openFile}
@@ -423,10 +446,10 @@ function App() {
                     read(e.dataTransfer.files)
                   }}
                 >
-                  <Paperclip />
+                  <FileUp />
                   <span>
                     <strong>Open receipt file</strong>
-                    <small>Drop a JSON file here · Up to 256 KiB</small>
+                    <small>JSON file · Up to 256 KiB</small>
                   </span>
                 </button>
                 <button
@@ -454,7 +477,8 @@ function App() {
               )}
               {!compact && (
                 <p className="assurance">
-                  No wallet connection required. <span>Files stay on this device.</span>
+                  <WalletMinimal aria-hidden="true" />
+                  No wallet connection required.
                 </p>
               )}
               {offline && (
@@ -470,6 +494,7 @@ function App() {
                 </button>
               )}
             </section>
+            {!compact && <Featured onSelect={example} />}
             <Examples
               key={compact ? 'result' : 'home'}
               onSelect={example}
@@ -482,11 +507,16 @@ function App() {
           {notice}
         </span>
       </main>
-      <footer className="shell row">
-        <span>Independent tool for AnomaPay users</span>
-        <button className="text" onClick={() => setSheet('privacy')}>
-          How your data is used <ArrowRight />
-        </button>
+      <footer>
+        <div className="shell row">
+          <span className="independent">
+            <img alt="" src={wordmark} width="770" height="110" />
+            <span>Independent tool for AnomaPay users</span>
+          </span>
+          <button className="text" onClick={() => setSheet('privacy')}>
+            How your data is used <ArrowRight />
+          </button>
+        </div>
       </footer>
       {sheet && (
         <Modal

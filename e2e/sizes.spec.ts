@@ -33,15 +33,23 @@ for (const width of [320, 390, 768, 1024, 1440]) {
         const loaded = [...document.fonts].filter((font) => font.status === 'loaded')
         return loaded.map((font) => font.family.replaceAll('"', '') + ' ' + font.style).sort()
       }),
-    ).toEqual(['DM Sans normal', 'Newsreader italic', 'Newsreader normal'])
+    ).toEqual(['DM Sans normal'])
     async function check(name: string) {
       const tooWide = await page.evaluate(
         () => document.documentElement.scrollWidth > window.innerWidth,
       )
       expect(tooWide, name).toBe(false)
       if (dest)
-        await page.screenshot({ path: dest + '/' + name + '-' + width + '.png', fullPage: true })
+        await page.screenshot({
+          animations: 'disabled',
+          path: dest + '/' + name + '-' + width + '.png',
+          fullPage: true,
+        })
     }
+    await page.locator('.sculpture img').evaluate((node: HTMLImageElement) => node.decode())
+    const illustrative = await page.locator('.sculpture').boundingBox()
+    const copy = await page.locator('.intro p').boundingBox()
+    if (width <= 980) expect(illustrative!.y + illustrative!.height + 4).toBeLessThan(copy!.y)
     await check('home')
     await page.getByRole('button', { name: 'Compare two successful transactions' }).first().click()
     await expect(page.locator('#verdict')).toBeInViewport()
@@ -79,6 +87,7 @@ test('the header and hash help remain usable between phone and tablet widths', a
     [320, 640],
     [390, 680],
     [635, 670],
+    [1024, 700],
     [1280, 720],
   ]) {
     await page.setViewportSize({ width, height })

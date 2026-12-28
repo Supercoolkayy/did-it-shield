@@ -11,9 +11,9 @@ An independent, read-only AnomaPay receipt checker for BNB Smart Chain. It helps
 
 ![Did It Shield? transaction lookup and example receipts](docs/screenshots/home-1440.png)
 
-[Desktop comparison](docs/screenshots/comparison-1440.png) · [Mobile review](docs/screenshots/review-390.png) · [All screenshots and test results](docs/verification.md)
+[Desktop comparison](docs/screenshots/comparison-1440.png) · [Mobile review](docs/screenshots/review-390.png) · [Screenshots](docs/verification.md) · [Redesign checks](docs/redesign.md)
 
-The [wordmark](src/identity/did-it-shield.svg) uses custom lowercase lettering. The first two letters form the [small mark](src/identity/receipt-mark.svg) on the receipt. Use the [transparent PNG](docs/wordmark.png) for slides. Both app builds include Newsreader and DM Sans.
+The [wordmark](src/identity/did-it-shield.svg) uses custom lowercase lettering. The first two letters form the [small mark](src/identity/receipt-mark.svg). Use the [transparent PNG](docs/wordmark.png) for slides. Both app builds bundle DM Sans and the [chrome receipt illustration](src/identity/chrome-receipt.webp).
 
 ## Run from source
 
