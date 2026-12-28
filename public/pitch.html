@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Did It Shield? · AnomaPay walkthrough</title>
+  <meta name="description" content="See how two successful BNB Smart Chain transactions tell different stories. Only one moved money.">
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;background:#f8f0ec;color:#101010;font:17px/1.5 system-ui,sans-serif}
+    main{max-width:1024px;width:92%;margin:auto;padding:clamp(18px,4vw,42px) 0}
+    header,footer{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+    header{margin-bottom:clamp(16px,3vw,28px)}
+    svg{display:block;width:clamp(125px,30vw,224px)}
+    a{color:inherit;text-underline-offset:.22em}
+    header a{background:#bcfa38;text-decoration:none;font-weight:700;font-size:clamp(14px,2vw,17px);border-radius:12px;padding:12px 18px}
+    video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#101010;border-radius:16px}
+    h1{font-size:clamp(24px,4vw,42px);line-height:1.05;letter-spacing:-.05em;margin:26px 0 12px}
+    p{max-width:72ch;margin:0 0 16px}
+    details{border-block:1px dashed #bbafa9;margin:22px 0 16px}
+    summary{padding:15px 0;font-weight:650;cursor:pointer}
+    footer{font-size:14px}
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -5 770 110" fill="#101010" role="img">
+  <title>Did It Shield?</title>
+  <g transform="translate(3)"><path d="M56 5L75 -2V64C75 86 59 102 37.5 102C16 102 0 86 0 64C0 42 15 26 35 26C44 26 51 30 56 37ZM19 64C19 76 27 85 37.5 85C48 85 56 76 56 64C56 52 48 43 37.5 43C27 43 19 52 19 64Z"/></g>
+  <g transform="translate(87)"><path d="M0 32L19 25V100H0Z"/><path fill="#101010" d="M0 5l19 -7v18l-19 7Z"/></g>
+  <g transform="translate(114)"><path d="M56 5L75 -2V64C75 86 59 102 37.5 102C16 102 0 86 0 64C0 42 15 26 35 26C44 26 51 30 56 37ZM19 64C19 76 27 85 37.5 85C48 85 56 76 56 64C56 52 48 43 37.5 43C27 43 19 52 19 64Z"/></g>
+  <g transform="translate(223)"><path d="M0 32L19 25V100H0Z"/><path fill="#101010" d="M0 5l19 -7v18l-19 7Z"/></g>
+  <g transform="translate(250)"><path d="M12 28V10L31 3V28H50V44H31V74C31 85 38 88 50 83V99C46 101 41 102 36 102C21 102 12 94 12 78V44H0V28Z"/></g>
+  <g transform="translate(333)"><path d="M0 82L16 76C19 83 25 87 34 87C41 87 45 84 45 80C45 68 3 76 3 49C3 35 15 26 32 26C47 26 58 33 62 45L46 51C44 45 38 41 31 41C24 41 21 44 21 48C21 59 63 52 63 79C63 93 51 102 33 102C16 102 4 94 0 82Z"/></g>
+  <g transform="translate(403)"><path d="M0 5L19 -2V38C23 31 31 26 41 26C58 26 68 38 68 56V100H49V59C49 48 44 43 35 43C25 43 19 50 19 61V100H0Z"/></g>
+  <g transform="translate(481)"><path d="M0 32L19 25V100H0Z"/><path fill="#101010" d="M0 5l19 -7v18l-19 7Z"/></g>
+  <g transform="translate(508)"><path d="M72 70H19C21 80 28 86 39 86C47 86 53 83 57 76L71 84C65 95 54 102 38 102C16 102 0 86 0 64C0 42 16 26 37 26C60 26 75 44 72 70ZM19 57H54C53 48 46 42 37 42C28 42 21 48 19 57Z"/></g>
+  <g transform="translate(587)"><path d="M0 5L19 -2V100H0Z"/></g>
+  <g transform="translate(614)"><path d="M56 5L75 -2V64C75 86 59 102 37.5 102C16 102 0 86 0 64C0 42 15 26 35 26C44 26 51 30 56 37ZM19 64C19 76 27 85 37.5 85C48 85 56 76 56 64C56 52 48 43 37.5 43C27 43 19 52 19 64Z"/></g>
+  <g transform="translate(697)"><path d="M0 30C1 11 16 -2 36 -2C55 -2 69 9 69 27C69 49 46 52 42 64L23 71C23 46 49 44 49 27C49 20 44 15 35 15C26 15 20 21 19 33Z"/><path fill="#101010" d="M23 84l19 -7v18l-19 7Z"/></g>
+</svg>
+    <a href="https://supercoolkayy.github.io/did-it-shield/">Try the app ↗</a>
+  </header>
+  <video aria-label="Did It Shield? A 54-second captioned walkthrough" controls muted playsinline preload="metadata" width="1280" height="720" src="pitch.mp4">
+    <a href="pitch.mp4">Open the MP4</a>
+  </video>
+  <h1>Two receipts. Only one moved money.</h1>
+  <p>Both transactions succeeded in the same BNB Smart Chain block. See how to check an AnomaPay top-up before you send money again.</p>
+  <details>
+    <summary>Read the walkthrough</summary>
+    <p>Your wallet says the transaction succeeded, but your balance looks the same. You can open a receipt file on your device or choose to look up a public transaction hash on BNB Smart Chain.</p>
+    <p>The first receipt gave permission to spend USDT. No USDT moved. The second shows that 2 USDT reached Anoma’s forwarder. The zero on the following line is the spending allowance.</p>
+    <p>If you expected 2.01 USDT, the checker shows a difference of 0.01 USDT. The receipt can’t tell you why. You can copy a support question that leaves out your address, transaction hash and amount.</p>
+    <p>The live lookup shows the public deposit. To see whether your private balance changed, open AnomaPay. You can try both examples without connecting a wallet.</p>
+  </details>
+  <footer><a href="pitch.mp4">Open video file</a><a href="https://github.com/Supercoolkayy/did-it-shield">View source on GitHub</a></footer>
+</main>
+</body>
+</html>
