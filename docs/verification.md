@@ -1,5 +1,7 @@
 # Local verification record · 24 December 2026
 
+The release checks below cover the earlier design. The screenshot links now show the [December 27 redesign](redesign.md).
+
 Tested locally on Windows with Node 24.24.0, npm 11.6.2 and Playwright using installed Chrome in headless mode. The local production site and portable file passed. No public site, account, private balance or participant was involved.
 
 ## Test results

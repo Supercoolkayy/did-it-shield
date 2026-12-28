@@ -27,10 +27,10 @@ Each example stands alone. Matching block heights establish no relationship. The
 - [Transfers](https://docs.anoma.net/transfers) describe the roles of the forwarder and Permit2. [Resources](https://docs.anoma.net/resources) explain why a receipt alone cannot determine the recipient's current spendable balance. This app never asks for keys or decrypts private resources.
 - The [BNB Privacy Hackathon listing](https://www.hackquest.io/hackathons/BNB-Privacy-Hackathon) links to [AnomaPay](https://anomapay.app/) and describes the privacy education track. No sponsorship or endorsement is implied.
 
-## Software
+## Design and software
 
-The [wordmark](../src/identity/did-it-shield.svg) uses original SVG paths. The three i’s and the question mark share an angled green dot. The [receipt mark](../src/identity/receipt-mark.svg) and [browser icon](../src/identity/favicon.svg) use the first two letters. The receipt, engraving and paired slips are original vector drawings in [Art.tsx](../src/Art.tsx).
+The [wordmark](../src/identity/did-it-shield.svg) uses original SVG paths. The three i’s and the question mark share an angled dot. The [receipt mark](../src/identity/receipt-mark.svg) and [browser icon](../src/identity/favicon.svg) use the first two letters. The [chrome receipt illustration](../src/identity/chrome-receipt.webp) was generated with AI for this project and is embedded as a local WebP image.
 
-The titles use Newsreader. Controls and body text use DM Sans. Both are bundled from the locked Fontsource packages, with their Open Font License texts in the static and standalone builds. No font service receives a request.
+Headings, controls and body text use the variable version of DM Sans (weights 100–1000). The static and standalone builds bundle the font from `@fontsource-variable/dm-sans` and include the SIL Open Font License 1.1. No font service receives a request.
 
 The [MIT license](../LICENSE) covers original project code. Public receipt data, third-party software and product names retain their respective provenance and terms. The interface uses [React and React DOM](https://github.com/facebook/react), [viem](https://github.com/wevm/viem) for event handling and [Lucide](https://lucide.dev/license) for interface icons. The receipt mark is original. Exact dependency versions and license metadata are recorded in [package-lock.json](../package-lock.json).
